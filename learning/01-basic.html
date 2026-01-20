@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<!-- 
+    文档类型声明（Document Type Declaration）
+    告诉浏览器这是一个HTML5文档
+    必须放在HTML文档的第一行
+-->
+
+<html lang="zh-CN">
+<!-- 
+    <html>标签是HTML文档的根元素
+    lang="zh-CN" 表示这是一个中文简体页面
+    这有助于搜索引擎和屏幕阅读器理解页面语言
+-->
+
+<head>
+    <!-- 
+        <head>标签包含页面的元信息（metadata）
+        这些信息不会直接显示在页面上
+        但对浏览器和搜索引擎很重要
+    -->
+
+    <meta charset="UTF-8">
+    <!-- 
+        指定字符编码为UTF-8
+        UTF-8支持世界上几乎所有的字符，包括中文
+        如果不设置可能会出现乱码
+    -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 
+        视口（viewport）设置，用于响应式设计
+        width=device-width: 页面宽度等于设备宽度
+        initial-scale=1.0: 初始缩放比例为1（不缩放）
+        这在移动设备上非常重要
+    -->
+
+    <meta name="description" content="HTML基础教程 - 学习HTML常用标签和语义化标签">
+    <!-- 
+        页面描述，会显示在搜索引擎结果中
+        有助于SEO（搜索引擎优化）
+    -->
+
+    <meta name="keywords" content="HTML, 教程, 前端, Web开发">
+    <!-- 
+        页面关键词，虽然现在搜索引擎不太重视
+        但设置了也没坏处
+    -->
+
+    <meta name="author" content="你的名字">
+    <!-- 作者信息 -->
+
+    <title>01 - HTML基础教程 | 常用标签详解</title>
+    <!-- 
+        页面标题，会显示在：
+        1. 浏览器标签页上
+        2. 搜索引擎结果中
+        3. 收藏夹中
+        应该简洁明了，60个字符以内最佳
+    -->
+
+    <!-- 内部样式表 -->
+    <style>
+        /* 
+            CSS样式写在<style>标签中
+            这是"内部样式"的方式
+            还有"外部样式"（单独的.css文件）和"内联样式"（style属性）
+        */
+
+        /* 全局样式：* 选择器表示选择所有元素 */
+        * {
+            margin: 0;              /* 外边距设为0 */
+            padding: 0;             /* 内边距设为0 */
+            box-sizing: border-box; /* 盒模型：宽高包含padding和border */
+        }
+
+        /* body标签样式 */
+        body {
+            font-family: 'Arial', 'Microsoft YaHei', sans-serif;  /* 字体 */
+            line-height: 1.6;           /* 行高，1.6表示字体大小的1.6倍 */
+            color: #333;                /* 文字颜色（深灰色） */
+            background-color: #f5f5f5;  /* 背景颜色（浅灰色） */
+            padding: 20px;              /* 内边距 */
+        }
+
+        /* 容器样式 */
+        .container {
+            max-width: 1200px;          /* 最大宽度 */
+            margin: 0 auto;             /* 水平居中 */
+            background-color: white;    /* 白色背景 */
+            padding: 30px;              /* 内边距 */
+            border-radius: 10px;        /* 圆角 */
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);  /* 阴影效果 */
+        }
+
+        /* 标题样式 */
+        h1 {
+            color: #2c3e50;             /* 深蓝灰色 */
+            border-bottom: 3px solid #3498db;  /* 底部边框 */
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 4px solid #3498db;  /* 左边框 */
+        }
+
+        h3 {
+            color: #7f8c8d;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        /* 段落样式 */
+        p {
+            margin-bottom: 15px;
+            text-indent: 2em;  /* 首行缩进2个字符 */
+        }
+
+        /* 代码块样式 */
+        code {
+            background-color: #ecf0f1;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #e74c3c;
+        }
+
+        /* 列表样式 */
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* 链接样式 */
+        a {
+            color: #3498db;             /* 蓝色 */
+            text-decoration: none;      /* 去掉下划线 */
+            transition: color 0.3s;     /* 颜色变化过渡效果 */
+        }
+
+        a:hover {
+            /* 鼠标悬停时 */
+            color: #2980b9;             /* 深蓝色 */
+            text-decoration: underline; /* 添加下划线 */
+        }
+
+        /* 图片样式 */
+        img {
+            max-width: 100%;  /* 最大宽度100%，防止图片溢出 */
+            height: auto;     /* 高度自动，保持比例 */
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* 表格样式 */
+        table {
+            width: 100%;
+            border-collapse: collapse;  /* 边框合并 */
+            margin: 20px 0;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            /* 偶数行 */
+            background-color: #f2f2f2;
+        }
+
+        /* 提示框样式 */
+        .note {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .note strong {
+            color: #856404;
+        }
+
+        /* 示例区域样式 */
+        .example {
+            background-color: #e8f5e9;
+            border: 1px solid #4caf50;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        /* 分隔线样式 */
+        hr {
+            border: none;
+            border-top: 2px solid #ecf0f1;
+            margin: 30px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 
+        <body>标签包含页面的所有可见内容
+        用户在浏览器中看到的所有东西都在这里
+    -->
+
+    <div class="container">
+        <!-- 
+            <div>是最常用的容器标签
+            div = division（分区）
+            用于组织和布局页面内容
+            本身没有语义，是一个通用容器
+        -->
+
+        <!-- ========== 页面标题 ========== -->
+        <header>
+            <!-- 
+                <header>是语义化标签，表示页眉或页首
+                通常包含标题、logo、导航等
+            -->
+            <h1>HTML基础教程</h1>
+            <!-- 
+                <h1>是一级标题（最重要的标题）
+                HTML有h1到h6六级标题
+                一个页面通常只有一个h1
+            -->
+            <p style="text-indent: 0; color: #7f8c8d; font-style: italic;">
+                学习HTML的常用标签和语义化标签，打好前端开发基础
+                <!-- style属性是"内联样式"，直接写在标签上 -->
+            </p>
+        </header>
+
+        <hr>
+        <!-- <hr>是水平分隔线标签，hr = horizontal rule -->
+
+        <!-- ========== 导航 ========== -->
+        <nav>
+            <!-- 
+                <nav>是语义化标签，表示导航区域
+                用于包裹页面主要的导航链接
+            -->
+            <h2>目录导航</h2>
+            <ul>
+                <!-- 
+                    <ul>是无序列表（unordered list）
+                    列表项用<li>标签
+                -->
+                <li><a href="#text-tags">文本标签</a></li>
+                <li><a href="#list-tags">列表标签</a></li>
+                <li><a href="#link-tags">链接标签</a></li>
+                <li><a href="#image-tags">图片标签</a></li>
+                <li><a href="#table-tags">表格标签</a></li>
+                <li><a href="#semantic-tags">语义化标签</a></li>
+            </ul>
+        </nav>
+
+        <hr>
+
+        <!-- ========== 主要内容 ========== -->
+        <main>
+            <!-- 
+                <main>是语义化标签，表示页面的主要内容
+                一个页面只能有一个<main>标签
+            -->
+
+            <!-- 文本标签部分 -->
+            <article id="text-tags">
+                <!-- 
+                    <article>是语义化标签，表示独立的文章或内容块
+                    id属性给元素一个唯一标识，可以用于：
+                    1. CSS选择器
+                    2. JavaScript操作
+                    3. 页面内跳转（锚点）
+                -->
+                
+                <h2>1. 文本标签</h2>
+
+                <h3>1.1 标题标签（h1 - h6）</h3>
+                <div class="example">
+                    <h1>这是h1标题（最大）</h1>
+                    <h2>这是h2标题</h2>
+                    <h3>这是h3标题</h3>
+                    <h4>这是h4标题</h4>
+                    <h5>这是h5标题</h5>
+                    <h6>这是h6标题（最小）</h6>
+                </div>
+                <div class="note">
+                    <strong>提示：</strong>
+                    标题标签不仅改变文字大小，更重要的是赋予内容层级结构，有助于SEO和无障碍访问。
+                </div>
+
+                <h3>1.2 段落标签（p）</h3>
+                <div class="example">
+                    <p>
+                        这是一个段落。<code>&lt;p&gt;</code>标签用于定义段落。
+                        浏览器会自动在段落前后添加空白。段落是HTML中最常用的文本容器之一。
+                    </p>
+                    <p>
+                        多个段落会自动换行显示。每个段落都是一个独立的块级元素。
+                    </p>
+                </div>
+
+                <h3>1.3 文本格式化标签</h3>
+                <div class="example">
+                    <p style="text-indent: 0;">
+                        <!-- 
+                            以下是各种文本格式化标签的演示
+                            注意：有些标签有相似效果但语义不同
+                        -->
+                        <strong>粗体文本（strong）</strong> - 表示重要的内容<br>
+                        <!-- <strong>表示语义上的重要性 -->
+                        
+                        <b>粗体文本（b）</b> - 仅视觉效果，无语义<br>
+                        <!-- <b>只是加粗显示，不表示重要 -->
+                        
+                        <em>斜体文本（em）</em> - 表示强调<br>
+                        <!-- <em>表示语义上的强调 -->
+                        
+                        <i>斜体文本（i）</i> - 仅视觉效果<br>
+                        <!-- <i>只是斜体显示，常用于图标字体 -->
+                        
+                        <u>下划线文本（u）</u><br>
+                        <!-- <u>添加下划线，但不建议用于普通文本，容易与链接混淆 -->
+                        
+                        <s>删除线文本（s）</s><br>
+                        <!-- <s>表示不再准确或相关的内容 -->
+                        
+                        <mark>高亮文本（mark）</mark><br>
+                        <!-- <mark>标记/高亮显示文本 -->
+                        
+                        <small>小号文本（small）</small><br>
+                        <!-- <small>显示较小的文本，常用于版权信息等 -->
+                        
+                        <sub>下标文本（sub）</sub> 和 <sup>上标文本（sup）</sup><br>
+                        <!-- 例如：H<sub>2</sub>O（水）, X<sup>2</sup>（平方） -->
+                    </p>
+                </div>
+
+                <h3>1.4 换行和空格</h3>
+                <div class="example">
+                    <p style="text-indent: 0;">
+                        这是第一行<br>
+                        <!-- <br>标签表示换行（break），是一个空标签（没有结束标签） -->
+                        这是第二行（使用br标签换行）
+                    </p>
+                    <p style="text-indent: 0;">
+                        HTML会忽略多个空格和换行，
+                        
+                        
+                        像这样输入多个换行也只显示为一个空格。
+                    </p>
+                </div>
+                <div class="note">
+                    <strong>提示：</strong>
+                    如果要显示多个空格，可以使用 <code>&amp;nbsp;</code>（不换行空格）。
+                    如果要保留所有空格和换行，可以使用 <code>&lt;pre&gt;</code> 标签。
+                </div>
+
+                <h3>1.5 预格式化文本（pre）</h3>
+                <div class="example">
+                    <pre style="background: #f8f8f8; padding: 10px; border-radius: 5px;">
+这是预格式化文本
+    保留    所有的空格
+        和换行
+            甚至缩进
+                都会原样显示
+                    </pre>
+                    <!-- <pre>标签内的文本保留所有格式，常用于显示代码 -->
+                </div>
+
+                <h3>1.6 引用标签</h3>
+                <div class="example">
+                    <blockquote style="border-left: 4px solid #ccc; padding-left: 15px; color: #666;">
+                        <!-- <blockquote>用于长引用，会有缩进效果 -->
+                        这是一段长引用。blockquote标签用于引用其他来源的内容，
+                        通常会有特殊的样式来区别于正文。
+                    </blockquote>
+                    <p style="text-indent: 0; margin-top: 15px;">
+                        爱因斯坦说过：<q>想象力比知识更重要</q>
+                        <!-- <q>用于短引用，浏览器通常会自动添加引号 -->
+                    </p>
+                </div>
+            </article>
+
+            <hr>
+
+            <!-- 列表标签部分 -->
+            <article id="list-tags">
+                <h2>2. 列表标签</h2>
+
+                <h3>2.1 无序列表（ul）</h3>
+                <div class="example">
+                    <p style="text-indent: 0;"><strong>购物清单：</strong></p>
+                    <ul>
+                        <!-- ul = unordered list（无序列表） -->
+                        <li>苹果</li>
+                        <!-- li = list item（列表项） -->
+                        <li>香蕉</li>
+                        <li>橙子</li>
+                        <li>葡萄</li>
+                    </ul>
+                </div>
+
+                <h3>2.2 有序列表（ol）</h3>
+                <div class="example">
+                    <p style="text-indent: 0;"><strong>学习步骤：</strong></p>
+                    <ol>
+                        <!-- ol = ordered list（有序列表），会自动编号 -->
+                        <li>学习HTML基础</li>
+                        <li>学习CSS样式</li>
+                        <li>学习JavaScript</li>
+                        <li>开始做项目</li>
+                    </ol>
+                </div>
+
+                <h3>2.3 定义列表（dl）</h3>
+                <div class="example">
+                    <p style="text-indent: 0;"><strong>专业术语：</strong></p>
+                    <dl>
+                        <!-- dl = definition list（定义列表） -->
+                        <dt><strong>HTML</strong></dt>
+                        <!-- dt = definition term（定义术语） -->
+                        <dd>超文本标记语言，用于创建网页的标准语言</dd>
+                        <!-- dd = definition description（定义描述） -->
+                        
+                        <dt><strong>CSS</strong></dt>
+                        <dd>层叠样式表，用于描述网页的外观和格式</dd>
+                        
+                        <dt><strong>JavaScript</strong></dt>
+                        <dd>一种编程语言，用于给网页添加交互功能</dd>
+                    </dl>
+                </div>
+
+                <h3>2.4 嵌套列表</h3>
+                <div class="example">
+                    <p style="text-indent: 0;"><strong>前端技术栈：</strong></p>
+                    <ul>
+                        <li>基础
+                            <ul>
+                                <!-- 列表可以嵌套 -->
+                                <li>HTML</li>
+                                <li>CSS</li>
+                                <li>JavaScript</li>
+                            </ul>
+                        </li>
+                        <li>框架
+                            <ul>
+                                <li>React</li>
+                                <li>Vue</li>
+                                <li>Angular</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </article>
+
+            <hr>
+
+            <!-- 链接标签部分 -->
+            <article id="link-tags">
+                <h2>3. 链接标签（a）</h2>
+                
+                <p>
+                    <code>&lt;a&gt;</code>标签（anchor锚点）用于创建超链接，
+                    是网页之间互相连接的基础。
+                </p>
+
+                <h3>3.1 外部链接</h3>
+                <div class="example">
+                    <p style="text-indent: 0;">
+                        访问
+                        <a href="https://developer.mozilla.org/zh-CN/" target="_blank" rel="noopener noreferrer">
+                            MDN Web文档
+                        </a>
+                        学习更多
+                    </p>
+                    <!-- 
+                        href: 链接地址（必需属性）
+                        target="_blank": 在新标签页打开
+                        rel="noopener noreferrer": 安全属性，防止新页面访问原页面
+                    -->
+                </div>
+
+                <h3>3.2 页面内跳转（锚点）</h3>
+                <div class="example">
+                    <p style="text-indent: 0;">
+                        <a href="#text-tags">跳转到文本标签部分</a> |
+                        <a href="#list-tags">跳转到列表标签部分</a> |
+                        <a href="#top">返回顶部</a>
+                        <!-- href="#id" 可以跳转到页面内指定id的元素 -->
+                    </p>
+                </div>
+
+                <h3>3.3 邮件和电话链接</h3>
+                <div class="example">
+                    <p style="text-indent: 0;">
+                        <a href="mailto:example@email.com">发送邮件</a>
+                        <!-- mailto: 会打开默认邮件客户端 -->
+                        <br>
+                        <a href="tel:+86-138-0000-0000">拨打电话</a>
+                        <!-- tel: 在移动设备上可以直接拨打电话 -->
+                    </p>
+                </div>
+
+                <div class="note">
+                    <strong>提示：</strong>
+                    链接是网页的核心功能。好的链接文本应该清晰描述目标内容，
+                    避免使用"点击这里"这样的模糊文本。
+                </div>
+            </article>
+
+            <hr>
+
+            <!-- 图片标签部分 -->
+            <article id="image-tags">
+                <h2>4. 图片标签（img）</h2>
+                
+                <p>
+                    <code>&lt;img&gt;</code>标签用于在页面中嵌入图片，
+                    是一个空标签（没有结束标签）。
+                </p>
+
+                <h3>4.1 基本用法</h3>
+                <div class="example">
+                    <img src="https://via.placeholder.com/400x200/3498db/ffffff?text=示例图片" 
+                         alt="这是一张示例图片">
+                    <!-- 
+                        src: 图片源地址（必需）
+                        alt: 替代文本（必需），当图片无法显示时显示，也用于无障碍访问
+                    -->
+                    <p style="text-indent: 0; margin-top: 10px; color: #7f8c8d; font-size: 14px;">
+                        <strong>说明：</strong>这是一张占位符图片，用于演示。
+                    </p>
+                </div>
+
+                <h3>4.2 图片属性</h3>
+                <div class="example">
+                    <img src="https://via.placeholder.com/300x200/e74c3c/ffffff?text=宽高设置" 
+                         alt="设置宽高的图片"
+                         width="300"
+                         height="200"
+                         title="鼠标悬停时显示的提示文字">
+                    <!-- 
+                        width: 宽度（像素）
+                        height: 高度（像素）
+                        title: 鼠标悬停时的提示文字
+                        注意：建议用CSS控制尺寸，而不是用这些属性
+                    -->
+                </div>
+
+                <div class="note">
+                    <strong>重要：</strong>
+                    alt属性非常重要！它不仅在图片加载失败时显示，
+                    还能帮助视力障碍用户理解图片内容，也有助于SEO。
+                </div>
+            </article>
+
+            <hr>
+
+            <!-- 表格标签部分 -->
+            <article id="table-tags">
+                <h2>5. 表格标签</h2>
+                
+                <p>
+                    表格用于展示结构化的数据。HTML提供了完整的表格元素。
+                </p>
+
+                <h3>5.1 基本表格</h3>
+                <div class="example">
+                    <table>
+                        <!-- <table>是表格容器 -->
+                        <thead>
+                            <!-- <thead>表示表头部分 -->
+                            <tr>
+                                <!-- <tr>是表格行（table row） -->
+                                <th>姓名</th>
+                                <!-- <th>是表头单元格（table header），默认加粗居中 -->
+                                <th>年龄</th>
+                                <th>职业</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- <tbody>表示表格主体 -->
+                            <tr>
+                                <td>张三</td>
+                                <!-- <td>是普通单元格（table data） -->
+                                <td>25</td>
+                                <td>前端工程师</td>
+                            </tr>
+                            <tr>
+                                <td>李四</td>
+                                <td>28</td>
+                                <td>后端工程师</td>
+                            </tr>
+                            <tr>
+                                <td>王五</td>
+                                <td>30</td>
+                                <td>UI设计师</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>5.2 复杂表格（合并单元格）</h3>
+                <div class="example">
+                    <table>
+                        <tr>
+                            <th>项目</th>
+                            <th>周一</th>
+                            <th>周二</th>
+                            <th>周三</th>
+                        </tr>
+                        <tr>
+                            <td rowspan="2">上午</td>
+                            <!-- rowspan="2"：跨2行 -->
+                            <td>HTML</td>
+                            <td colspan="2">CSS项目实战</td>
+                            <!-- colspan="2"：跨2列 -->
+                        </tr>
+                        <tr>
+                            <td>JavaScript</td>
+                            <td>React</td>
+                            <td>Vue</td>
+                        </tr>
+                    </table>
+                </div>
+            </article>
+
+            <hr>
+
+            <!-- 语义化标签部分 -->
+            <article id="semantic-tags">
+                <h2>6. 语义化标签</h2>
+                
+                <p>
+                    HTML5引入了语义化标签，让HTML结构更清晰，
+                    有利于SEO、无障碍访问和代码维护。
+                </p>
+
+                <h3>6.1 页面结构标签</h3>
+                <div class="example">
+                    <pre style="background: #f8f8f8; padding: 15px; border-radius: 5px; line-height: 1.8;">
+&lt;header&gt;   页眉：通常包含logo、导航、标题
+&lt;nav&gt;      导航：主要导航链接
+&lt;main&gt;     主要内容：页面的主体内容（唯一）
+&lt;article&gt;  文章：独立的内容块
+&lt;section&gt;  章节：内容的主题分组
+&lt;aside&gt;    侧边栏：与主内容相关但独立的内容
+&lt;footer&gt;   页脚：版权信息、联系方式等
+                    </pre>
+                </div>
+
+                <h3>6.2 典型的页面结构</h3>
+                <div class="example">
+                    <pre style="background: #f8f8f8; padding: 15px; border-radius: 5px; line-height: 1.8;">
+&lt;body&gt;
+    &lt;header&gt;
+        &lt;h1&gt;网站标题&lt;/h1&gt;
+        &lt;nav&gt;
+            &lt;a href="#"&gt;首页&lt;/a&gt;
+            &lt;a href="#"&gt;关于&lt;/a&gt;
+            &lt;a href="#"&gt;联系&lt;/a&gt;
+        &lt;/nav&gt;
+    &lt;/header&gt;
+    
+    &lt;main&gt;
+        &lt;article&gt;
+            &lt;h2&gt;文章标题&lt;/h2&gt;
+            &lt;section&gt;
+                &lt;h3&gt;第一部分&lt;/h3&gt;
+                &lt;p&gt;内容...&lt;/p&gt;
+            &lt;/section&gt;
+        &lt;/article&gt;
+        
+        &lt;aside&gt;
+            &lt;h3&gt;相关文章&lt;/h3&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;a href="#"&gt;文章1&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/aside&gt;
+    &lt;/main&gt;
+    
+    &lt;footer&gt;
+        &lt;p&gt;&copy; 2026 版权所有&lt;/p&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+                    </pre>
+                </div>
+
+                <div class="note">
+                    <strong>为什么要使用语义化标签？</strong>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>SEO优化：</strong>搜索引擎更好地理解页面结构</li>
+                        <li><strong>无障碍：</strong>屏幕阅读器能更好地解读页面</li>
+                        <li><strong>可维护：</strong>代码结构清晰，容易理解和维护</li>
+                        <li><strong>团队协作：</strong>统一的结构规范</li>
+                    </ul>
+                </div>
+            </article>
+
+        </main>
+
+        <hr>
+
+        <!-- ========== 页脚 ========== -->
+        <footer style="text-align: center; padding-top: 20px;">
+            <!-- 
+                <footer>是语义化标签，表示页脚
+                通常包含版权信息、联系方式、友情链接等
+            -->
+            <p style="text-indent: 0; color: #7f8c8d;">
+                学习提示：打开浏览器开发者工具（F12），查看Elements标签，
+                可以看到完整的HTML结构和每个元素的样式。
+            </p>
+            <p style="text-indent: 0; margin-top: 10px;">
+                <strong>下一步：</strong>
+                <a href="02-forms.html">学习HTML表单 →</a>
+            </p>
+            <hr style="margin: 20px 0;">
+            <p style="text-indent: 0; font-size: 14px; color: #95a5a6;">
+                &copy; 2026 HTML学习教程 | 
+                <a href="https://developer.mozilla.org/zh-CN/" target="_blank">MDN文档</a> | 
+                <a href="../README.md">返回学习路线</a>
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- 
+        练习建议：
+        1. 尝试修改页面中的文字和样式
+        2. 添加自己的段落和列表
+        3. 创建一个表格展示你的课程表
+        4. 用语义化标签构建一个简单的博客页面
+        5. 打开浏览器开发者工具（F12）研究HTML结构
+        
+        常见问题：
+        Q: div和span有什么区别？
+        A: div是块级元素（独占一行），span是行内元素（不换行）
+        
+        Q: 什么时候用div，什么时候用语义化标签？
+        A: 优先使用语义化标签（header/nav/main等），
+           只有在没有合适的语义标签时才用div
+        
+        Q: 必须严格遵守标签嵌套规则吗？
+        A: 是的！例如<p>里不能嵌套<div>，<ul>的直接子元素只能是<li>
+    -->
+
+</body>
+</html>
